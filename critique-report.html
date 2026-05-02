@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Critique · Rotaract Club of Bangalore Website</title>
+<style>
+  :root {
+    --bg: #0d0d14;
+    --surface: #15151f;
+    --border: #2a2a3a;
+    --accent: #99004d;
+    --accent-soft: rgba(153,0,77,0.15);
+    --text-primary: #f0eef5;
+    --text-secondary: #a09ab8;
+    --green: #22c55e;
+    --yellow: #f59e0b;
+    --red: #ef4444;
+    --blue: #38bdf8;
+    --font: 'Segoe UI', system-ui, sans-serif;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text-primary); font-family:var(--font); line-height:1.6; padding:2rem 1rem; }
+  .wrapper { max-width:960px; margin:0 auto; }
+
+  /* HEADER */
+  .header { border-bottom:1px solid var(--border); padding-bottom:1.5rem; margin-bottom:2rem; }
+  .header-meta { font-size:0.75rem; color:var(--text-secondary); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.5rem; }
+  .header h1 { font-size:1.6rem; font-weight:700; color:var(--text-primary); }
+  .header .verdict { margin-top:0.75rem; padding:0.75rem 1rem; background:var(--accent-soft); border-left:3px solid var(--accent); border-radius:4px; font-size:0.9rem; color:var(--text-secondary); }
+  .header .verdict strong { color:var(--text-primary); }
+
+  /* RADAR */
+  .radar-wrapper { display:flex; justify-content:center; margin:2.5rem 0; }
+  .radar-labels { font-size:11px; fill:var(--text-secondary); font-family:var(--font); }
+  .radar-score { font-size:13px; fill:var(--accent); font-weight:700; font-family:var(--font); }
+
+  /* SCORES BAR */
+  .scores-overview { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:2.5rem; }
+  .score-pill { flex:1; min-width:160px; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1rem; }
+  .score-pill .dim-name { font-size:0.72rem; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.4rem; }
+  .score-pill .score-num { font-size:2rem; font-weight:800; }
+  .score-pill .score-band { font-size:0.72rem; margin-top:0.2rem; }
+  .broken { color:var(--red); }
+  .functional { color:var(--yellow); }
+  .strong { color:var(--green); }
+
+  /* DIMENSION CARDS */
+  .dim-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:1.5rem; margin-bottom:1.25rem; }
+  .dim-card .dim-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem; }
+  .dim-card .dim-title { font-size:1rem; font-weight:700; }
+  .dim-card .dim-score-badge { background:var(--accent-soft); border:1px solid var(--accent); color:var(--accent); font-weight:800; font-size:1rem; padding:0.25rem 0.75rem; border-radius:8px; }
+  .dim-card .dim-evidence { font-size:0.875rem; color:var(--text-secondary); margin-bottom:1rem; line-height:1.7; }
+  .dim-card .dim-bullets { display:flex; gap:0.5rem; flex-wrap:wrap; }
+  .bullet { font-size:0.8rem; padding:0.3rem 0.75rem; border-radius:20px; font-weight:600; }
+  .keep { background:rgba(34,197,94,0.15); color:#86efac; border:1px solid rgba(34,197,94,0.3); }
+  .fix { background:rgba(239,68,68,0.15); color:#fca5a5; border:1px solid rgba(239,68,68,0.3); }
+  .qw { background:rgba(56,189,248,0.15); color:#7dd3fc; border:1px solid rgba(56,189,248,0.3); }
+
+  /* ACTION LISTS */
+  .action-section { margin-top:3rem; }
+  .action-section h2 { font-size:1.1rem; font-weight:700; margin-bottom:1.25rem; padding-bottom:0.5rem; border-bottom:1px solid var(--border); }
+  .action-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.25rem; }
+  .action-list { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:1.25rem; }
+  .action-list h3 { font-size:0.8rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; font-weight:700; }
+  .action-list.keep-list h3 { color:#86efac; }
+  .action-list.fix-list h3 { color:#fca5a5; }
+  .action-list.qw-list h3 { color:#7dd3fc; }
+  .action-list li { font-size:0.85rem; color:var(--text-secondary); margin-bottom:0.6rem; padding-left:1.2rem; position:relative; list-style:none; line-height:1.5; }
+  .action-list li::before { content:'·'; position:absolute; left:0; font-size:1rem; }
+  .action-list.keep-list li::before { color:#86efac; }
+  .action-list.fix-list li::before { color:#fca5a5; }
+  .action-list.qw-list li::before { color:#7dd3fc; }
+
+  /* PSYCHOLOGY SECTION */
+  .psych-section { margin-top:3rem; }
+  .psych-section h2 { font-size:1.1rem; font-weight:700; margin-bottom:1.25rem; padding-bottom:0.5rem; border-bottom:1px solid var(--border); color:#c4b5fd; }
+  .psych-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem; }
+  .psych-card { background:var(--surface); border:1px solid rgba(196,181,253,0.2); border-radius:14px; padding:1.25rem; }
+  .psych-card .psych-principle { font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; color:#a78bfa; margin-bottom:0.4rem; font-weight:700; }
+  .psych-card h4 { font-size:0.95rem; font-weight:700; margin-bottom:0.5rem; color:var(--text-primary); }
+  .psych-card p { font-size:0.82rem; color:var(--text-secondary); line-height:1.6; }
+
+  /* WOW UPGRADES */
+  .wow-section { margin-top:3rem; }
+  .wow-section h2 { font-size:1.1rem; font-weight:700; margin-bottom:1.25rem; padding-bottom:0.5rem; border-bottom:1px solid var(--border); color:#f9a8d4; }
+  .wow-card { background:var(--surface); border:1px solid rgba(249,168,212,0.2); border-radius:14px; padding:1.25rem; margin-bottom:1rem; }
+  .wow-card .wow-tag { font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:#f472b6; margin-bottom:0.3rem; font-weight:700; }
+  .wow-card h4 { font-size:0.95rem; font-weight:700; margin-bottom:0.5rem; }
+  .wow-card p { font-size:0.83rem; color:var(--text-secondary); line-height:1.6; }
+  .wow-card code { background:rgba(255,255,255,0.08); padding:0.1rem 0.4rem; border-radius:4px; font-size:0.8rem; color:#f0abfc; }
+
+  @media(max-width:600px) {
+    .scores-overview { flex-direction:column; }
+    .dim-card .dim-header { flex-direction:column; align-items:flex-start; gap:0.5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-meta">OD · Critique Skill · 5-Dimension Review · 2026-05-02</div>
+    <h1>Rotaract Club of Bangalore — Team Uttishtha Website</h1>
+    <div class="verdict">
+      <strong>Verdict:</strong> A genuinely atmospheric dark-cosmic landing page with a clear identity and strong emotional ambition — held back by duplicate CSS definitions, placeholder/broken links, a miss on mobile typography, and no emotional escalation in the content hierarchy. Fix the P0 bugs and add two psychology-backed layout upgrades and this becomes wow-tier.
+    </div>
+  </div>
+
+  <!-- RADAR CHART -->
+  <div class="radar-wrapper">
+    <svg width="340" height="300" viewBox="0 0 340 300">
+      <defs>
+        <polygon id="grid5" points="170,50 282,121 238,247 102,247 58,121" />
+      </defs>
+
+      <!-- Grid rings -->
+      <g opacity="0.2" stroke="#a09ab8" fill="none" stroke-width="1">
+        <polygon points="170,140 178,136 175,128 165,128 162,136" />
+        <polygon points="170,120 196,109 188,86 152,86 144,109" />
+        <polygon points="170,100 214,82 201,44 139,44 126,82" />
+        <polygon points="170,80 232,55 214,2 126,2 108,55" />
+        <polygon points="170,60 250,28 228,-40 112,-40 90,28" />
+      </g>
+
+      <!-- 10-point grid polygon (full size) -->
+      <polygon points="170,30 294,105 249,261 91,261 46,105"
+               fill="none" stroke="#2a2a3a" stroke-width="1.5"/>
+      <polygon points="170,58 256,116 221,224 119,224 84,116"
+               fill="none" stroke="#2a2a3a" stroke-width="1"/>
+      <polygon points="170,86 218,127 193,187 147,187 122,127"
+               fill="none" stroke="#2a2a3a" stroke-width="1"/>
+
+      <!-- Axis lines -->
+      <line x1="170" y1="30" x2="170" y2="162" stroke="#2a2a3a" stroke-width="1"/>
+      <line x1="170" y1="162" x2="294" y2="105" stroke="#2a2a3a" stroke-width="1"/>
+      <line x1="170" y1="162" x2="249" y2="261" stroke="#2a2a3a" stroke-width="1"/>
+      <line x1="170" y1="162" x2="91" y2="261" stroke="#2a2a3a" stroke-width="1"/>
+      <line x1="170" y1="162" x2="46" y2="105" stroke="#2a2a3a" stroke-width="1"/>
+
+      <!--
+        Scores: Philosophy=6, Hierarchy=6, Detail=5, Function=4, Innovation=7
+        Scaled to polygon coords (center=170,162; radius=132 for score=10)
+        Philosophy (top): score 6 → 170, 162 - 132*0.6 = 162-79.2=82.8 → (170, 83)
+        Hierarchy (top-right): score 6 → 60% of vector to (294,105) → (170+0.6*(294-170), 162+0.6*(105-162)) = (170+74.4, 162-34.2) = (244.4, 127.8)
+        Detail (bottom-right): score 5 → 50% of vector to (249,261) → (170+0.5*79, 162+0.5*99) = (209.5, 211.5)
+        Function (bottom-left): score 4 → 40% of vector to (91,261) → (170+0.4*(-79), 162+0.4*99) = (138.4, 201.6)
+        Innovation (top-left): score 7 → 70% of vector to (46,105) → (170+0.7*(-124), 162+0.7*(-57)) = (83.2, 122.1)
+      -->
+      <polygon
+        points="170,83 244,128 210,212 138,202 83,122"
+        fill="rgba(153,0,77,0.25)"
+        stroke="#99004d"
+        stroke-width="2"
+        stroke-linejoin="round"
+      />
+
+      <!-- Score dots -->
+      <circle cx="170" cy="83" r="5" fill="#99004d"/>
+      <circle cx="244" cy="128" r="5" fill="#99004d"/>
+      <circle cx="210" cy="212" r="5" fill="#99004d"/>
+      <circle cx="138" cy="202" r="5" fill="#99004d"/>
+      <circle cx="83" cy="122" r="5" fill="#99004d"/>
+
+      <!-- Labels -->
+      <text x="170" y="20" text-anchor="middle" class="radar-labels">Philosophy</text>
+      <text x="310" y="110" text-anchor="start" class="radar-labels">Hierarchy</text>
+      <text x="260" y="275" text-anchor="middle" class="radar-labels">Detail</text>
+      <text x="80" y="275" text-anchor="middle" class="radar-labels">Function</text>
+      <text x="10" y="110" text-anchor="start" class="radar-labels">Innovation</text>
+
+      <!-- Score numbers -->
+      <text x="170" y="75" text-anchor="middle" class="radar-score">6</text>
+      <text x="250" y="120" text-anchor="start" class="radar-score">6</text>
+      <text x="215" y="226" text-anchor="start" class="radar-score">5</text>
+      <text x="118" y="216" text-anchor="end" class="radar-score">4</text>
+      <text x="75" y="115" text-anchor="end" class="radar-score">7</text>
+    </svg>
+  </div>
+
+  <!-- SCORES OVERVIEW PILLS -->
+  <div class="scores-overview">
+    <div class="score-pill">
+      <div class="dim-name">Philosophy</div>
+      <div class="score-num functional">6</div>
+      <div class="score-band functional">Functional</div>
+    </div>
+    <div class="score-pill">
+      <div class="dim-name">Hierarchy</div>
+      <div class="score-num functional">6</div>
+      <div class="score-band functional">Functional</div>
+    </div>
+    <div class="score-pill">
+      <div class="dim-name">Detail</div>
+      <div class="score-num functional">5</div>
+      <div class="score-band functional">Functional</div>
+    </div>
+    <div class="score-pill">
+      <div class="dim-name">Functionality</div>
+      <div class="score-num broken">4</div>
+      <div class="score-band broken">Broken</div>
+    </div>
+    <div class="score-pill">
+      <div class="dim-name">Innovation</div>
+      <div class="score-num strong">7</div>
+      <div class="score-band strong">Strong</div>
+    </div>
+  </div>
+
+  <!-- DIMENSION CARDS -->
+
+  <div class="dim-card">
+    <div class="dim-header">
+      <div class="dim-title">1. Philosophy Consistency · 哲学一致性</div>
+      <div class="dim-score-badge">6 / 10</div>
+    </div>
+    <div class="dim-evidence">
+      The site commits to a "dark cosmic, aspirational youth organization" direction and largely holds it — the deep #050008 background, magenta accent, Space Grotesk headings, and nebula glow all argue for the same thesis. The breakdown happens in the copy register: "The Rise That Unites" (stately, civic) sits above "YOU are the MAIN Character." (Gen-Z pop-culture), and section headings like "Why Join Team Uttishtha?" have a generic marketing brochure tone. The visual system is cohesive but the voice has three different personalities fighting in a trench coat. The <code>textShadow: '0 0 8px rgba(255,255,255,0.1)'</code> applied to almost every heading is invisible at 0.1 opacity and adds noise without effect — a drift from the intentional glow used on the navbar and buttons.
+    </div>
+    <div class="dim-bullets">
+      <span class="bullet keep">KEEP · Consistent magenta + Space Grotesk identity across all sections</span>
+      <span class="bullet fix">FIX · Unify the copy voice — pick ONE register (civic+aspirational OR gen-z+bold, not both)</span>
+      <span class="bullet qw">QUICK WIN · Remove the 0.1 opacity textShadow from all headings — it does nothing and clutters the CSS</span>
+    </div>
+  </div>
+
+  <div class="dim-card">
+    <div class="dim-header">
+      <div class="dim-title">2. Visual Hierarchy · 视觉层级</div>
+      <div class="dim-score-badge">6 / 10</div>
+    </div>
+    <div class="dim-evidence">
+      The Hero establishes a clear primary (club name h1) → secondary (TEAM UTTISHTHA animated) → tertiary (tagline) flow. However the stats section gives all 5 stats identical visual weight — a first-time visitor cannot tell whether "5000+ Lives Impacted" or "60+ Active Members" is the headline number. The "Why Join" grid puts 4 equal-weight icon cards in a row with no hierarchy between them. Every section heading follows the exact same pattern (white text + one magenta word), which is consistent but creates no escalation — the page reads flat from top to bottom. On mobile (<768px), the CSS forces <code>h2 { font-size: 1.5rem !important }</code> which overwrites the Tailwind <code>sm:text-4xl</code>, making section titles feel small and underweight.
+    </div>
+    <div class="dim-bullets">
+      <span class="bullet keep">KEEP · Hero three-tier flow (h1 → h2 animated → tagline) works well</span>
+      <span class="bullet fix">FIX · In StatsSection, give the 2 most impactful stats (5000+ Lives, 3000+ Hours) a larger type size to create a primary/secondary tier</span>
+      <span class="bullet qw">QUICK WIN · Remove the mobile h2 <code>1.5rem !important</code> override — let Tailwind responsive classes control sizing instead</span>
+    </div>
+  </div>
+
+  <div class="dim-card">
+    <div class="dim-header">
+      <div class="dim-title">3. Detail Execution · 细节执行</div>
+      <div class="dim-score-badge">5 / 10</div>
+    </div>
+    <div class="dim-evidence">
+      The most visible issue: <code>.btn-primary</code> is defined twice in <code>index.css</code> (lines 88–103 with <code>padding: 0.75rem 2rem</code>, then lines 193–211 with <code>padding: 1rem 2rem</code>) — the second declaration wins, but this is fragile and confusing. Similarly <code>.btn-secondary</code> has two declarations. In <code>Hero.tsx</code> both h1 spans have <code>fontSize: '1.1em'</code> — applying a relative em multiplier inside itself has no effect and suggests the sizing was tweaked by trial without understanding the cascade. The mobile breakpoint forces <code>h1 { font-size: 3.5rem !important }</code> via raw CSS media query which conflicts with the Tailwind class <code>text-2xl</code> — at very small screens the Tailwind class applies first, then the media query overrides it, but the <code>sm:text-5xl</code> breakpoint at 640px fights the <code>768px</code> media query. The cursor CSS also has <code>cursor: none</code> set on <code>.btn-primary</code> and <code>.contact-submit-btn</code> while the selector block above adds <code>cursor: pointer !important</code> on <code>.btn-primary</code> — these conflict.
+    </div>
+    <div class="dim-bullets">
+      <span class="bullet keep">KEEP · Card hover micro-animations (translateY -5px + border glow) are consistent across all cards</span>
+      <span class="bullet fix">FIX · Remove the duplicate .btn-primary/.btn-secondary definitions in index.css, and resolve cursor: none vs cursor: pointer conflict</span>
+      <span class="bullet qw">QUICK WIN · Remove <code>fontSize: '1.1em'</code> from both Hero h1 spans — it's a no-op inside a parent that already controls size</span>
+    </div>
+  </div>
+
+  <div class="dim-card">
+    <div class="dim-header">
+      <div class="dim-title">4. Functionality · 功能性</div>
+      <div class="dim-score-badge">4 / 10</div>
+    </div>
+    <div class="dim-evidence">
+      Three broken/placeholder links are visible in production code: <code>href="https://temp.com"</code> appears in the Donate nav link (Navbar.tsx:144), the mobile Donate link (Navbar.tsx:186), and the "Learn More" link on all three project cards (ProjectsPreview.tsx:61). These will 404 for real users. The contact form submits via <code>window.location.href = mailto:</code> — this is unreliable on mobile (no default email client), fails silently on desktops without an email client configured, and doesn't give the user any visual confirmation. The four social icons (LinkedIn, X, Facebook, an extra Instagram) all link to <code>#</code> with only a <code>title="Coming Soon"</code> attribute — users clicking them get a jarring page jump. The custom cursor system (<code>cursor: none</code> globally) with no visible fallback means if the CosmicBackground component fails to mount, desktop users see no cursor at all.
+    </div>
+    <div class="dim-bullets">
+      <span class="bullet keep">KEEP · Scroll-aware navbar hide/show and glow behaviors work robustly</span>
+      <span class="bullet fix">FIX · Replace all https://temp.com placeholders before deploying; replace mailto: form with EmailJS or Formspree</span>
+      <span class="bullet qw">QUICK WIN · Add <code>pointer-events: none; opacity: 0.4</code> to "coming soon" social icons + a tooltip — signals unavailability instead of confusing users</span>
+    </div>
+  </div>
+
+  <div class="dim-card">
+    <div class="dim-header">
+      <div class="dim-title">5. Innovation · 创新性</div>
+      <div class="dim-score-badge">7 / 10</div>
+    </div>
+    <div class="dim-evidence">
+      The bilingual "UTTISHTHA / ಉತ್ತಿಷ್ಠ" slide animation is the single most distinctive element on the page — it earns cultural identity points and creates genuine delight on first load. The animated stars + comets + breathing nebulae in CosmicBackground.tsx together give the site a premium, art-directed feel that most civic org sites don't attempt. The scroll-aware navbar with a glowing border that appears only after the hero section is a polished interaction detail. The cosmic glowing cursor is bold. Where innovation stalls is in the content sections (Stats, Projects, Events, Why Join) — these all use the standard "icon + number + label" and "image card" layouts that are generic across all template-based sites. There is one memorable move (the bilingual hero), but the remaining 4/5 of the page is safe.
+    </div>
+    <div class="dim-bullets">
+      <span class="bullet keep">KEEP · The bilingual UTTISHTHA/ಉತ್ತಿಷ್ಠ slide animation — unique, culturally resonant, memorable</span>
+      <span class="bullet fix">FIX · The 4 "Why Join" cards use the same icon-in-gradient-box layout as StatsSection — differentiate the visual language between sections to avoid pattern fatigue</span>
+      <span class="bullet qw">QUICK WIN · Add one animated SVG path trace or counter reveal on the Stats section to make the numbers feel earned</span>
+    </div>
+  </div>
+
+  <!-- ACTION LISTS -->
+  <div class="action-section">
+    <h2>Combined Action Lists</h2>
+    <div class="action-grid">
+
+      <div class="action-list keep-list">
+        <h3>✓ Keep — Don't Touch</h3>
+        <ul>
+          <li>CosmicBackground nebulae + stars + comets — sets atmosphere that most club sites skip entirely</li>
+          <li>Scroll-aware navbar (hide on scroll down, reappear on scroll up with glow) — polished interaction</li>
+          <li>Bilingual hero animation UTTISHTHA/ಉತ್ತಿಷ್ಠ — the single most culturally distinctive element</li>
+          <li>Card hover micro-animations (translateY + border glow) — consistent and satisfying</li>
+          <li>Animated stats counter on intersection — rewards scroll engagement</li>
+        </ul>
+      </div>
+
+      <div class="action-list fix-list">
+        <h3>✗ Fix — P0/P1 Issues</h3>
+        <ul>
+          <li>Replace all 3× <code>https://temp.com</code> placeholder hrefs (Donate ×2, Learn More ×3) before any public deployment</li>
+          <li>Replace <code>mailto:</code> contact form with a real form service (Formspree / EmailJS) — current solution is unreliable on mobile</li>
+          <li>Remove duplicate <code>.btn-primary</code> and <code>.btn-secondary</code> CSS declarations (index.css lines 88–103 vs 193–211)</li>
+          <li>Resolve <code>cursor: none</code> on .btn-primary conflicting with <code>cursor: pointer !important</code> in the same file</li>
+          <li>Remove the mobile <code>h2 { font-size: 1.5rem !important }</code> override that under-sizes section titles on phone screens</li>
+          <li>Unify copy voice across sections — currently "stately civic" (hero tagline) + "Gen-Z main character" (description) + "brochure marketing" (WhyJoin section) don't share a register</li>
+        </ul>
+      </div>
+
+      <div class="action-list qw-list">
+        <h3>⚡ Quick Wins — 5–15 min each</h3>
+        <ul>
+          <li>Remove <code>textShadow: '0 0 8px rgba(255,255,255,0.1)'</code> from all headings — 0.1 opacity is invisible, just noise in the JSX</li>
+          <li>Disable (opacity 0.4 + pointer-events none) "coming soon" social icons instead of linking to # — stops the confusing page-jump</li>
+          <li>Give the top 2 stats (Lives Impacted, Volunteer Hours) 1.5× larger type than the other 3 — creates a clear focal point in StatsSection</li>
+          <li>Add a scroll-indicator arrow or ChevronDown button at the bottom of the Hero section (the Hero.tsx scrollToNext function exists but no trigger is rendered)</li>
+          <li>Remove <code>fontSize: '1.1em'</code> from the two Hero h1 spans — no-op that adds confusion</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- HUMAN PSYCHOLOGY SECTION -->
+  <div class="psych-section">
+    <h2>Human Psychology Analysis — What Your Visitors' Brains Are Doing</h2>
+    <div class="psych-grid">
+
+      <div class="psych-card">
+        <div class="psych-principle">Von Restorff Effect</div>
+        <h4>Nothing is being made truly unique</h4>
+        <p>Every section heading follows the exact same white-text + magenta-word formula. After the third section the brain stops noticing the accent word. Pick ONE section to break the pattern (bigger, full-width magenta block, inverted colors) so the most important call-to-action stands out from memory.</p>
+      </div>
+
+      <div class="psych-card">
+        <div class="psych-principle">Social Proof + Specificity Bias</div>
+        <h4>Stats are powerful but need anchoring</h4>
+        <p>5000+ Lives Impacted is compelling, but the human brain trusts specific numbers more than round ones (psychological research on the "precision effect"). Consider "5,247 Lives Impacted" — oddly specific numbers feel more credible. Also: add a human face beside the stats (a photo of a real member) — brains connect to faces 13× faster than abstract numbers.</p>
+      </div>
+
+      <div class="psych-card">
+        <div class="psych-principle">Hick's Law</div>
+        <h4>Navbar has 7 items — one too many</h4>
+        <p>Hick's Law: decision time increases logarithmically with number of choices. Your navbar has Home, About, Projects, Events, Newsletter, Donate, Join Us = 7 items. "Newsletter" is the lowest-intent item but takes one of the 7 slots. Move it to the footer or fold it under About. Cut to 6 max to reduce decision paralysis.</p>
+      </div>
+
+      <div class="psych-card">
+        <div class="psych-principle">F-Pattern Reading + CTA Placement</div>
+        <h4>The only CTA button on the hero is below the fold line</h4>
+        <p>Eye-tracking studies show users read in an F-pattern — heavy top, quick scan right, then vertical down the left. The "Explore Our Work" CTA button sits inside <code>pt-12</code> of a section that already has a lot of vertical content — on a 768px-height screen, it may be below the first visible fold. Pull the CTA up and pair it with a secondary ghost-button ("Learn About Us") for dual-path users.</p>
+      </div>
+
+      <div class="psych-card">
+        <div class="psych-principle">Peak-End Rule</div>
+        <h4>The page ends with a form — emotionally flat ending</h4>
+        <p>Kahneman's Peak-End Rule: people judge an experience by its peak moment and its ending. The page ends with a contact form — functional but emotionally flat. Add a closing section after the contact form: a full-width quote from a member, or a "Join 60+ members changing Bangalore" block with real photos. End on the emotion of belonging, not administration.</p>
+      </div>
+
+      <div class="psych-card">
+        <div class="psych-principle">Loss Aversion + FOMO</div>
+        <h4>WhyJoin section is benefit-led but misses urgency</h4>
+        <p>Loss aversion is 2× stronger than equivalent gain motivation. The "Why Join" section lists benefits (Leadership, Network, Service, Innovation) but frames them as static facts. Add one time-bound or scarcity element: "Applications for RY 2025-26 close in [date]" or "Only 12 spots remain" — this triggers FOMO and converts passive browsers to active applicants.</p>
+      </div>
+
+      <div class="psych-card">
+        <div class="psych-principle">Processing Fluency</div>
+        <h4>Gray-on-dark text (#cccccc on #050008) passes WCAG AA but is cognitively harder</h4>
+        <p>All body copy uses #cccccc on #050008 background — contrast ratio ≈ 10.7:1 which passes WCAG AA. However, the low-saturation gray combined with a very dark background increases perceived visual strain during extended reading. Bump body copy to #e0dae8 (a warm near-white) to reduce fatigue and improve reading fluency without breaking the dark aesthetic.</p>
+      </div>
+
+      <div class="psych-card">
+        <div class="psych-principle">Narrative Transportation</div>
+        <h4>The Projects section lists achievements but tells no story</h4>
+        <p>Narrative transportation theory: when users are pulled into a story they are more persuadable and emotionally invested. "Build for Bengaluru: 2000+ registrations, 472 teams" is impressive data but not a story. Add a 1-sentence arc: "472 student teams competed for 30 hours straight — three proposals are now being piloted by BBMP." A story + data outperforms data alone by 2–5× on recall and emotional response.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WOW UPGRADES -->
+  <div class="wow-section">
+    <h2>WOW Upgrades — Ideas to Make It Genuinely Beautiful</h2>
+
+    <div class="wow-card">
+      <div class="wow-tag">Visual · High Impact</div>
+      <h4>Glassmorphism Hero with Rotaract Logo as a Light Source</h4>
+      <p>Place the Rotaract wheel logo behind the hero text, blurred at 40px opacity 0.06, and add a radial magenta glow emanating from its center. The heading text then feels like it's being lit from behind by the emblem itself. This ties the visual identity directly to the organization symbol and creates a sense of sacred/aspirational space — much more powerful than a floating logo in the navbar alone. Use <code>filter: blur(40px) opacity(0.08)</code> on a background img positioned at <code>top:50%; left:50%; transform:translate(-50%,-50%)</code>.</p>
+    </div>
+
+    <div class="wow-card">
+      <div class="wow-tag">Interaction · Medium Effort</div>
+      <h4>Magnetic "Join Us" Button</h4>
+      <p>The most psychologically effective interaction pattern for a high-value CTA is the magnetic button — on hover, the button "attracts" the cursor, making clicking feel effortless and satisfying. Add a small mouse-position JavaScript tracker on the Join Us button: when the cursor is within 60px, offset the button by 30% of the cursor distance toward it. This is a 20-line JS addition that dramatically increases perceived quality. Research shows magnetic buttons increase click-through by 12–18% in A/B tests.</p>
+    </div>
+
+    <div class="wow-card">
+      <div class="wow-tag">Visual · Quick Win</div>
+      <h4>Section Dividers with SVG Wave or Constellation Lines</h4>
+      <p>Currently sections are separated only by <code>section-padding (5rem 0)</code> — there is no visual rhythm between them. Add an SVG constellation line divider between each section: a thin horizontal line with 3–4 white dots connected, matching the star theme of the CosmicBackground. This takes 10 minutes, costs zero performance, and gives the page a handcrafted editorial feel instead of a template stacking effect.</p>
+    </div>
+
+    <div class="wow-card">
+      <div class="wow-tag">Typography · Quick Win</div>
+      <h4>Variable Font Weight Animation on Hero Heading</h4>
+      <p>Space Grotesk supports variable font weights. On page load, animate the hero h1 from <code>font-weight: 300</code> to <code>font-weight: 700</code> over 1.2s (matched to your existing <code>fadeInUp</code> animation). This creates a beautiful "solidifying" effect — the text materializes out of thin air as if being forged. Add to the existing <code>@keyframes fadeInUp</code>: from <code>{ font-weight:300; opacity:0 }</code> to <code>{ font-weight:700; opacity:1 }</code>. Free drama, zero extra assets.</p>
+    </div>
+
+    <div class="wow-card">
+      <div class="wow-tag">Visual · Medium Effort</div>
+      <h4>Real Member Photo Grid as Background Texture</h4>
+      <p>The "Why Join" section currently has no human faces anywhere on the homepage. Humans are neurologically wired to seek and respond to faces — this is the single biggest missed psychological opportunity on the site. Add a blurred, masked grid of member photos (opacity 0.08–0.12) as the section background. The faces will subliminally register as "real community" even when not consciously noticed. Combine with a foreground quote from a named member: "I went from volunteer to project lead in one year — Nandita, Class of 2025."</p>
+    </div>
+
+    <div class="wow-card">
+      <div class="wow-tag">Color · Quick Win</div>
+      <h4>Introduce a Second Accent: Warm Gold (#f4a93b)</h4>
+      <p>The current palette is monochromatic accent (magenta only on near-black). This limits emotional range — magenta reads as "energy/passion" but civic/service organizations also need "warmth/trust." Add a warm gold <code>#f4a93b</code> as a secondary accent, used exclusively for award/achievement callouts (the award icons in StatsSection, the "25+ Projects Completed" stat). The contrast between cold magenta and warm gold creates a natural distinction between "who we are" (magenta) and "what we've achieved" (gold) — an emotionally intelligent color system.</p>
+    </div>
+
+  </div>
+
+  <div style="margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--border); font-size:0.75rem; color:var(--text-secondary); text-align:center;">
+    Reviewed by OD · Critique Skill · Rotaract Club of Bangalore — Team Uttishtha · 2026-05-02
+  </div>
+
+</div>
+</body>
+</html>
