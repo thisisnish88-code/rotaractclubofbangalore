@@ -356,6 +356,39 @@ const allProjectsByAvenue = [
   }
 ];
 
+const avenueColors: Record<string, string> = {
+  'CLUB SERVICE': '#99004d',        'Club Service': '#99004d',
+  'COMMUNITY SERVICE': '#059669',   'Community Service': '#059669',
+  'PROFESSIONAL SERVICE': '#4c1d95','Professional Service': '#4c1d95',
+  'INTERNATIONAL SERVICE': '#dc2626','International Service': '#dc2626',
+  'INTERACT': '#d97706',            'Interact': '#d97706',
+  'DISTRICT': '#0369a1',            'District': '#0369a1',
+  'ECOPACT': '#166534',             'Ecopact': '#166534',
+  'GLOBAL': '#7c3aed',              'Global': '#7c3aed',
+  'COLLABORATIONS': '#be185d',      'Collaborations': '#be185d',
+  'PUBLIC RELATIONS': '#0f766e',    'Public Relations': '#0f766e',
+  'All': '#99004d',
+};
+
+const archiveFilterTabs = [
+  'All','Club Service','Community Service','Professional Service',
+  'International Service','Interact','District','Ecopact','Global',
+  'Collaborations','Public Relations',
+];
+
+const avenueKeyMap: Record<string, string> = {
+  'Club Service': 'CLUB SERVICE',
+  'Community Service': 'COMMUNITY SERVICE',
+  'Professional Service': 'PROFESSIONAL SERVICE',
+  'International Service': 'INTERNATIONAL SERVICE',
+  'Interact': 'INTERACT',
+  'District': 'DISTRICT',
+  'Ecopact': 'ECOPACT',
+  'Global': 'GLOBAL',
+  'Collaborations': 'COLLABORATIONS',
+  'Public Relations': 'PUBLIC RELATIONS',
+};
+
 const AnimatedImpactStat: React.FC<{ 
   number: string; 
   label: string; 
@@ -421,6 +454,8 @@ const Projects: React.FC = () => {
   const [isTransitioning, setIsTransitioning] = useState(false);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [selectedProject, setSelectedProject] = useState<any>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [archiveFilter, setArchiveFilter] = useState('All');
 
   // Load filter from localStorage on component mount
   useEffect(() => {
@@ -665,103 +700,136 @@ const Projects: React.FC = () => {
         </div>
       </section>
 
-      {/* View All Projects Button */}
-      <div className="text-center mb-12">
-        <a 
-          href="#all-projects" 
-          className="btn-primary inline-flex items-center space-x-2 px-8 py-4 no-underline"
-          onClick={(e) => {
-            e.preventDefault();
-            document.getElementById('all-projects')?.scrollIntoView({ behavior: 'smooth' });
-          }}
-        >
-          <span>View All Projects</span>
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-          </svg>
-        </a>
-      </div>
-
-      {/* All Projects Archive */}
+      {/* Project Archive — Avenue Explorer */}
       <section id="all-projects" className="section-padding border-t border-white/10">
         <div className="container">
-          <div className="text-center mb-16">
+          <div className="text-center mb-12">
             <h2 className="text-3xl sm:text-5xl font-bold mb-4" style={{ color: '#ffffff' }}>
-              All Projects — <span style={{ color: '#99004d' }}>RY 2025-26</span>
+              Project Archive — <span style={{ color: '#99004d' }}>RY 2025-26</span>
             </h2>
-            <p className="text-xl text-gray-400">115+ projects across 10 avenues this year</p>
+            <p className="text-xl" style={{ color: '#888888' }}>115+ projects across 10 avenues this year</p>
           </div>
 
-          {/* Count Badges */}
-          <div className="flex flex-wrap justify-center gap-3 mb-12 max-w-6xl mx-auto">
-            {allProjectsByAvenue.map((avenue, index) => (
-              <div 
-                key={index}
-                className={`px-4 py-2 rounded-full border border-white/10 bg-white/5 text-sm font-medium transition-all duration-300 ${
-                  activeFilter !== 'All' && avenue.avenue !== activeFilter.toUpperCase() && activeFilter !== 'Partners in Service'
-                    ? 'opacity-30'
-                    : 'opacity-100'
-                }`}
-                style={{ color: avenue.count > 0 ? '#ffffff' : '#888888' }}
-              >
-                <span style={{ color: '#99004d' }}>{avenue.avenue}:</span> {avenue.count}
-              </div>
-            ))}
+          {/* Search Bar */}
+          <div className="max-w-xl mx-auto mb-10 px-4">
+            <div className="relative">
+              <svg className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5" style={{ color: '#666' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input
+                type="text"
+                placeholder="Search any project..."
+                value={searchQuery}
+                onChange={e => setSearchQuery(e.target.value)}
+                className="w-full pl-12 pr-10 py-4 rounded-2xl text-white placeholder-gray-500 outline-none transition-all duration-300"
+                style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', fontSize: '1rem' }}
+                onFocus={e => { e.currentTarget.style.borderColor = '#99004d'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(153,0,77,0.15)'; }}
+                onBlur={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)'; e.currentTarget.style.boxShadow = 'none'; }}
+              />
+              {searchQuery && (
+                <button onClick={() => setSearchQuery('')} className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors text-lg leading-none bg-transparent border-none cursor-pointer">✕</button>
+              )}
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 max-w-5xl mx-auto">
-            {allProjectsByAvenue
-              .filter(avenue => {
-                if (activeFilter === 'All') return true;
-                if (activeFilter === 'Partners in Service') return avenue.avenue === 'COLLABORATIONS';
-                return avenue.avenue === activeFilter.toUpperCase();
-              })
-              .map((avenue) => (
-              <div key={avenue.avenue} className="overflow-hidden">
-                <div
-                  className="w-full text-left flex items-center justify-between p-6 bg-white/5 border-l-4"
-                  style={{ 
-                    borderLeftColor: '#99004d',
-                    backgroundColor: 'rgba(255, 255, 255, 0.03)'
+          {/* Archive Filter Tabs */}
+          <div className="flex flex-wrap justify-center gap-2 mb-12 px-4">
+            {archiveFilterTabs.map(tab => {
+              const tabColor = avenueColors[tab] || '#99004d';
+              const isActive = archiveFilter === tab;
+              return (
+                <button
+                  key={tab}
+                  onClick={() => setArchiveFilter(tab)}
+                  className="px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-300"
+                  style={{
+                    background: isActive ? tabColor : 'transparent',
+                    border: `1px solid ${tabColor}`,
+                    color: isActive ? '#fff' : tabColor,
+                    boxShadow: isActive ? `0 0 14px ${tabColor}66` : 'none',
                   }}
                 >
-                  <div>
-                    <h3 className="text-xl font-bold" style={{ color: '#99004d' }}>
-                      {avenue.avenue}
-                    </h3>
-                    {avenue.directors && (
-                      <p className="text-xs text-gray-500 font-medium uppercase tracking-wider mt-1">
-                        Directors: {avenue.directors}
-                      </p>
-                    )}
+                  {tab}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Avenue Blocks */}
+          <div className="max-w-6xl mx-auto px-4 space-y-8">
+            {allProjectsByAvenue
+              .filter(avenue => archiveFilter === 'All' || avenue.avenue === avenueKeyMap[archiveFilter])
+              .map(avenue => {
+                const color = avenueColors[avenue.avenue] || '#99004d';
+                const q = searchQuery.toLowerCase();
+                const hasMatch = !q || avenue.projects.some(p => p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q));
+                if (!hasMatch) return null;
+                return (
+                  <div key={avenue.avenue} className="rounded-2xl overflow-hidden" style={{ border: `1px solid ${color}28`, background: 'rgba(255,255,255,0.02)' }}>
+                    {/* Avenue Header */}
+                    <div className="flex items-center justify-between px-6 py-4" style={{ borderBottom: `1px solid ${color}22`, background: `${color}0f` }}>
+                      <div>
+                        <h3 className="text-base font-bold tracking-widest uppercase" style={{ color }}>{avenue.avenue}</h3>
+                        {avenue.directors && <p className="text-xs mt-0.5 uppercase tracking-wider" style={{ color: '#555' }}>{avenue.directors}</p>}
+                      </div>
+                      <span className="text-xs font-bold px-3 py-1 rounded-full" style={{ background: `${color}22`, color, border: `1px solid ${color}44` }}>
+                        {avenue.count} projects
+                      </span>
+                    </div>
+                    {/* Pills */}
+                    <div className="px-6 py-6 flex flex-wrap gap-3">
+                      {avenue.projects.map((project, pIdx) => {
+                        const isMatch = !q || project.name.toLowerCase().includes(q) || project.description.toLowerCase().includes(q);
+                        return (
+                          <div key={pIdx} className="relative group">
+                            <span
+                              className="inline-block px-4 py-2 rounded-full text-sm font-medium cursor-default select-none"
+                              style={{
+                                background: isMatch ? `${color}1a` : 'rgba(255,255,255,0.02)',
+                                border: `1px solid ${isMatch ? color + '50' : 'rgba(255,255,255,0.05)'}`,
+                                color: isMatch ? '#e5e5e5' : '#333',
+                                transition: 'all 0.25s ease',
+                              }}
+                              onMouseEnter={e => {
+                                if (!isMatch) return;
+                                (e.currentTarget as HTMLElement).style.background = `${color}33`;
+                                (e.currentTarget as HTMLElement).style.borderColor = color;
+                                (e.currentTarget as HTMLElement).style.boxShadow = `0 0 18px ${color}55`;
+                                (e.currentTarget as HTMLElement).style.color = '#fff';
+                              }}
+                              onMouseLeave={e => {
+                                (e.currentTarget as HTMLElement).style.background = isMatch ? `${color}1a` : 'rgba(255,255,255,0.02)';
+                                (e.currentTarget as HTMLElement).style.borderColor = isMatch ? `${color}50` : 'rgba(255,255,255,0.05)';
+                                (e.currentTarget as HTMLElement).style.boxShadow = 'none';
+                                (e.currentTarget as HTMLElement).style.color = isMatch ? '#e5e5e5' : '#333';
+                              }}
+                            >
+                              {project.name}
+                            </span>
+                            {/* Tooltip */}
+                            {project.description && (
+                              <div
+                                className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-2 rounded-xl text-xs text-center pointer-events-none z-30 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                                style={{ background: 'rgba(10,0,14,0.97)', border: `1px solid ${color}44`, boxShadow: `0 6px 24px rgba(0,0,0,0.7)`, color: '#ccc', whiteSpace: 'normal', minWidth: '160px', maxWidth: '220px' }}
+                              >
+                                {project.description}
+                                <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0" style={{ borderLeft: '5px solid transparent', borderRight: '5px solid transparent', borderTop: `5px solid ${color}44` }} />
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
-                
-                <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.01)' }}>
-                  <div className="p-8 space-y-4">
-                    {avenue.projects.map((project, pIndex) => (
-                      <a 
-                        key={pIndex} 
-                        href="https://temp.com" 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="flex items-start space-x-3 group no-underline transition-all duration-300 hover:translate-x-2"
-                      >
-                        <div className="w-1.5 h-1.5 rounded-full bg-magenta-500 mt-2 flex-shrink-0" 
-                             style={{ backgroundColor: '#99004d' }} />
-                        <div>
-                          <span className="text-white font-semibold group-hover:text-magenta-400 transition-colors duration-300">
-                            {project.name}
-                          </span>
-                          <span className="text-gray-500 mx-2">|</span>
-                          <span className="text-gray-400 text-sm">{project.description}</span>
-                        </div>
-                      </a>
-                    ))}
-                  </div>
-                </div>
+                );
+              })}
+            {/* Empty state */}
+            {searchQuery && !allProjectsByAvenue.some(a => a.projects.some(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.description.toLowerCase().includes(searchQuery.toLowerCase()))) && (
+              <div className="text-center py-16" style={{ color: '#555' }}>
+                <p className="text-2xl mb-2">🔍</p>
+                <p>No projects match &ldquo;{searchQuery}&rdquo;</p>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </section>
